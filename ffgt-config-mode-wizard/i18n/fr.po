@@ -56,6 +56,9 @@ msgstr "Pour le modifier, rendez-vous sur %s."
 msgid "Open geolocation"
 msgstr "Ouvrir la géolocalisation"
 
+msgid "This address cannot be mapped to a contact alias."
+msgstr "Impossible de créer un alias de contact sous contacts.4830.org pour cette adresse."
+
 #, lua-format
 msgid "Please first save the geolocation with a valid five-digit postal code: %s."
 msgstr "Veuillez d’abord enregistrer la géolocalisation avec un code postal valide à cinq chiffres : %s."
