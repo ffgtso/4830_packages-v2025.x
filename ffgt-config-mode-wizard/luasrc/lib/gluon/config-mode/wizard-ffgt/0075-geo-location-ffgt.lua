@@ -42,7 +42,7 @@ return function(form, uci)
     local o
 
     local share_location = s:option(Flag, "location", pkg_i18n.translate("Show node on the map"))
-    share_location.default = uci:get_bool("gluon-node-info", location, "share_location") or true
+    share_location.default = uci:get_bool("gluon-node-info", location, "share_location")
     function share_location:write(data)
         uci:set("gluon-node-info", location, "share_location", data)
     end

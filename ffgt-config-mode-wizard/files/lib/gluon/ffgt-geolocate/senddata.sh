@@ -80,11 +80,6 @@ if [ -e /usr/sbin/iw ]; then
     if [ "${HASLOCATION}" != "location" ]; then
      echo "/sbin/uci add gluon-node-info location" >>/tmp/geoloc.sh
     fi
-    # Honour existing share_location setting; if missing, create & set to '1'
-    HASSHARE="`/sbin/uci get gluon-node-info.@location[0].share_location >/dev/null 2>&1; echo $?`"
-    if [ "${HASSHARE}" != "0" ]; then
-     echo "/sbin/uci set gluon-node-info.@location[0].share_location=1" >>/tmp/geoloc.sh
-    fi
     grep "LAT: 0" </tmp/geoloc.out >/dev/null 2>&1
     if [ $? -ne 0 ]; then
      /usr/bin/awk </tmp/geoloc.out '/^LAT:/ {printf("/sbin/uci set gluon-node-info.@location[0].latitude=%s\n", $2);} /^LON:/ {printf("/sbin/uci set gluon-node-info.@location[0].longitude=%s\n", $2);}' >>/tmp/geoloc.sh

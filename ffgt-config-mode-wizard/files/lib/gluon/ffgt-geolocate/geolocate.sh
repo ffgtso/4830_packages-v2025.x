@@ -67,14 +67,9 @@ if [ ${runnow} -eq 1 ]; then
    if [ -e /tmp/geoloc.out ]; then
     # Actually, we might want to sanity check the reply, as it could be empty or worse ... (FIXME) 
     /bin/cat /dev/null >/tmp/geoloc.sh
-    haslocation="`/sbin/uci get gluon-node-info.@location[0] 2>/dev/null]`"
+    haslocation="$(/sbin/uci get gluon-node-info.@location[0] 2>/dev/null)"
     if [ "${haslocation}" != "location" ]; then
      echo "/sbin/uci add gluon-node-info location" >>/tmp/geoloc.sh
-    fi
-    # Honour existing share_location setting; if missing, create & set to '1'
-    hasshare="`/sbin/uci get gluon-node-info.@location[0].share_location 1>/dev/null 2>&1; echo $?`"
-    if [ "${hasshare}" != "0" ]; then
-     echo "/sbin/uci set gluon-node-info.@location[0].share_location=1" >>/tmp/geoloc.sh
     fi
     /usr/bin/awk </tmp/geoloc.out '/^LAT:/ {printf("/sbin/uci set gluon-node-info.@location[0].latitude=%s\n", $2);} /^LON:/ {printf("/sbin/uci set gluon-node-info.@location[0].longitude=%s\n", $2);} /^ADR:/ {printf("/sbin/uci set gluon-node-info.@location[0].addr=%c%s%c\n", 39, $2, 39);} /^CTY:/ {printf("/sbin/uci set gluon-node-info.@location[0].city=%s\n", $2);} /^ZIP:/ {printf("/sbin/uci set gluon-node-info.@location[0].zip=%s\n", $2);} /^LOC:/ {printf("/sbin/uci set gluon-node-info.@location[0].locode=%s\n", $2);} END{printf("/sbin/uci commit gluon-node-info\n");}' >>/tmp/geoloc.sh
     /bin/sh /tmp/geoloc.sh
