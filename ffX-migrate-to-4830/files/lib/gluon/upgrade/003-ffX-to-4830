@@ -79,12 +79,7 @@ if [ "$(uci get autoupdater.stable.mirror | grep firmware.*4830.org >/dev/null ;
   fi
   # Note: we are already on 2.1/v2025.1.3, so skip stable23
   aabranch="$(uci get autoupdater.settings.branch)"
-  if [ "${aabranch}" = "mns" -o "${aabranch}" = "wtb" ]; then
-   uci set autoupdater.settings.branch='stable'
-   uci commit autoupdater
-   echo "Moved node to autoupdate branch $(uci get autoupdater.settings.branch) from ${aabranch}." | tee -a /root/multidomain-migration.log
-  fi
-  if [ "${aabranch}" = "stable23" ]; then
+  if [ "${aabranch}" = "mns" -o "${aabranch}" = "wtb" -o "${aabranch}" = "stable23" ]; then
    uci set autoupdater.settings.branch='stable'
    uci commit autoupdater
    echo "Moved node to autoupdate branch $(uci get autoupdater.settings.branch) from ${aabranch}." | tee -a /root/multidomain-migration.log
